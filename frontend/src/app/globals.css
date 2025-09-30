@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    @apply bg-white text-gray-900 overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-emerald-500 to-blue-500 
+           hover:from-emerald-600 hover:to-blue-600 
+           text-white font-semibold px-8 py-4 rounded-2xl 
+           transition-all duration-300 ease-in-out 
+           transform hover:scale-105 hover:shadow-xl 
+           focus:outline-none focus:ring-4 focus:ring-emerald-300
+           shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-white/90 backdrop-blur-sm border-2 border-emerald-500 text-emerald-600 
+           hover:bg-emerald-500 hover:text-white 
+           font-semibold px-8 py-4 rounded-2xl 
+           transition-all duration-300 ease-in-out 
+           transform hover:scale-105 hover:shadow-xl 
+           focus:outline-none focus:ring-4 focus:ring-emerald-300
+           shadow-lg;
+  }
+  
+  .hero-gradient {
+    @apply bg-gradient-to-br from-slate-50 via-white to-blue-50;
+  }
+  
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20;
+  }
+  
+  .hero-title {
+    @apply text-6xl lg:text-7xl xl:text-8xl;
+  }
+  
+  .floating-animation {
+    animation: floating 6s ease-in-out infinite;
+  }
+  
+  .parallax-slow {
+    animation: parallaxSlow 20s linear infinite;
+  }
+  
+  .parallax-fast {
+    animation: parallaxFast 10s linear infinite;
+  }
+  
+  /* Professional Design System */
+  .solid-card {
+    @apply bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-white/20;
+  }
+  
+  .gradient-icon {
+    @apply rounded-2xl flex items-center justify-center transition-transform duration-300 shadow-lg;
+  }
+  
+  .geometric-pattern {
+    @apply absolute inset-0 opacity-30;
+  }
+  
+  .product-gradient {
+    @apply bg-gradient-to-br rounded-2xl relative overflow-hidden;
+  }
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes parallaxSlow {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes parallaxFast {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Enhanced Performance optimizations */
+.image-optimized {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.smooth-scroll {
+  scroll-behavior: smooth;
+  scroll-margin-top: 100px;
+}
+
+/* Loading states */
+.skeleton {
+  @apply animate-pulse bg-gray-200 rounded;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-r from-emerald-500 to-blue-500 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-emerald-600 to-blue-600;
+}
+
+/* Form animations */
+.form-group {
+  @apply space-y-2;
+}
+
+.form-input {
+  @apply w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-300;
+}
+
+.form-label {
+  @apply text-sm font-medium text-gray-700;
+}
+
+/* Professional Design Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Responsive text */
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+  }
+}
+
+@media (min-width: 1025px) {
+  .hero-title {
+    font-size: 4rem;
+    line-height: 1.1;
+  }
+}
